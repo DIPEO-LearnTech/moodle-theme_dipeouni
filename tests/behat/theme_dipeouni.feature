@@ -8,6 +8,7 @@ Feature: DIPEO Modern University pages
     Given the following config values are set as admin:
       | theme | dipeouni |
       | enablemyhome | 1 |
+      | forcelogin | 0 |
     And the following "courses" exist:
       | fullname           | shortname | enablecompletion |
       | Introductory Maths | MATHS1    | 1                |
