@@ -149,7 +149,7 @@
     });
     {{#togglepassword}}
         require(['core/togglesensitive'], function(ToggleSensitive) {
-            ToggleSensitive.init("password", {{smallscreensonly}});
+            ToggleSensitive.init("password", {{#smallscreensonly}}true{{/smallscreensonly}}{{^smallscreensonly}}false{{/smallscreensonly}});
         });
     {{/togglepassword}}
     require(['core_form/submit'], function(Submit) {
