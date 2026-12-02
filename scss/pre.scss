@@ -1,0 +1,43 @@
+// DIPEO Modern University: design tokens.
+// $du-primary, $du-accent, $du-dark, $du-grad-end, $du-radius and $du-font are set from the theme settings.
+
+$du-primary-dark: darken($du-primary, 8%) !default;
+$du-primary-soft: mix($du-primary, #fff, 10%) !default;
+$du-primary-tint: mix($du-primary, #fff, 4%) !default;
+$du-ink: mix($du-dark, #0f172a, 60%) !default;
+$du-text: #475569 !default;
+$du-muted: #64748b !default;
+$du-line: #e6e8f0 !default;
+$du-surface: #f6f7fb !default;
+$du-success: #16a34a !default;
+$du-grad: linear-gradient(120deg, $du-primary 0%, $du-grad-end 100%) !default;
+$du-grad-dark: linear-gradient(150deg, $du-dark 0%, mix($du-dark, $du-primary, 70%) 100%) !default;
+$du-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 3px rgba(15, 23, 42, .06) !default;
+$du-shadow: 0 10px 30px -12px rgba(15, 23, 42, .18) !default;
+$du-shadow-lg: 0 30px 60px -20px rgba(15, 23, 42, .30) !default;
+
+// Bootstrap and Boost.
+$primary: $du-primary;
+$secondary: #eef0f6;
+$success: $du-success;
+$info: $du-grad-end;
+$warning: #f59e0b;
+$danger: #e11d48;
+$dark: $du-dark;
+$body-color: $du-text;
+$body-bg: #fff;
+$headings-color: $du-ink;
+$headings-font-weight: 800;
+$link-color: $du-primary;
+$link-hover-color: $du-primary-dark;
+$font-family-sans-serif: $du-font;
+$font-size-base: 0.95rem;
+$border-radius: round($du-radius * .7);
+$border-radius-lg: $du-radius;
+$border-radius-sm: round($du-radius * .5);
+$border-color: $du-line;
+$input-border-color: #d9dde7;
+$input-focus-border-color: $du-primary;
+$card-border-color: $du-line;
+$card-border-radius: $du-radius;
+$navbar-height: 72px;

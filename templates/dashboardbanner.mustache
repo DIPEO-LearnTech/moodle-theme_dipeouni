@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_dipeouni/dashboardbanner
+
+    Dashboard welcome banner with learning stats and "continue learning" cards.
+
+    Example context (json):
+    {
+        "greeting": "Good morning, Thabo", "subtitle": "Here is your learning today.", "enrolled": 4, "completed": 1,
+        "inprogress": 3, "hascontinue": false, "continue": [], "mycoursesurl": "#"
+    }
+}}
+<section class="du-welcome">
+    <div class="du-welcome-inner">
+        <div>
+            <h1>{{greeting}}</h1>
+            <p>{{subtitle}}</p>
+        </div>
+        <div class="du-welcome-stats">
+            <div><strong>{{enrolled}}</strong><span>{{#str}}statenrolled, theme_dipeouni{{/str}}</span></div>
+            <div><strong>{{inprogress}}</strong><span>{{#str}}statinprogress, theme_dipeouni{{/str}}</span></div>
+            <div><strong>{{completed}}</strong><span>{{#str}}statcompleted, theme_dipeouni{{/str}}</span></div>
+        </div>
+    </div>
+</section>
+{{#hascontinue}}
+<section class="du-continue">
+    <div class="du-section-head">
+        <h2>{{#str}}continuelearning, theme_dipeouni{{/str}}</h2>
+        <a href="{{mycoursesurl}}" class="du-link">{{#str}}allmycourses, theme_dipeouni{{/str}}</a>
+    </div>
+    <div class="du-grid du-grid-3">
+        {{#continue}}{{> theme_dipeouni/coursecard }}{{/continue}}
+    </div>
+</section>
+{{/hascontinue}}

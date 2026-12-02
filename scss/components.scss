@@ -1,0 +1,329 @@
+// The theme overrides Boost rules that are themselves marked !important, so it needs the same weight.
+/* stylelint-disable declaration-no-important */
+// DIPEO Modern University: shared components.
+
+.du-grid {
+    display: grid;
+    gap: 24px;
+}
+.du-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.du-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    h2 {
+        // stylelint-disable-next-line csstree/validator
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        margin: 0;
+    }
+    &.du-center {
+        justify-content: center;
+        text-align: center;
+    }
+}
+.du-eyebrow {
+    display: inline-block;
+    font-weight: 800;
+    font-size: .76rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: $du-primary;
+    margin-bottom: 8px;
+}
+.du-eyebrow-light {
+    color: mix($du-accent, #fff, 70%);
+}
+.du-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .22);
+    letter-spacing: .02em;
+    &:before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: $du-accent;
+        box-shadow: 0 0 0 4px rgba($du-accent, .25);
+    }
+}
+.du-chip {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .25);
+}
+.du-link {
+    font-weight: 700;
+    color: $du-primary;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    &:after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-right: 2.4px solid currentColor;
+        border-top: 2.4px solid currentColor;
+        transform: rotate(45deg);
+    }
+    &:hover {
+        color: $du-primary-dark;
+    }
+}
+.du-bar {
+    display: block;
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: #edeff5;
+    overflow: hidden;
+    > span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: $du-grad;
+    }
+}
+.du-tone-1 {
+    --du-tone: #{$du-primary};
+}
+.du-tone-2 {
+    --du-tone: #{$du-grad-end};
+}
+.du-tone-3 {
+    --du-tone: #{$du-accent};
+}
+.du-tone-4 {
+    --du-tone: #{mix($du-primary, $du-grad-end, 50%)};
+}
+.du-tone-5 {
+    --du-tone: #{mix($du-accent, $du-primary, 50%)};
+}
+.du-tone-6 {
+    --du-tone: #{$du-success};
+}
+
+// Course card.
+.du-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid $du-line;
+    border-radius: $du-radius + 4;
+    overflow: hidden;
+    box-shadow: $du-shadow-sm;
+    color: $du-text;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: $du-shadow-lg;
+        border-color: transparent;
+        color: $du-text;
+        .du-card-media {
+            transform: scale(1.04);
+        }
+        .du-card-cta {
+            gap: 10px;
+        }
+    }
+    .du-card-media {
+        display: block;
+        position: relative;
+        height: 178px;
+        background-size: cover;
+        background-position: center;
+        transition: transform .5s ease;
+        &:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 50%, rgba(15, 23, 42, .35) 100%);
+        }
+    }
+    .du-card-cat {
+        position: absolute;
+        z-index: 1;
+        left: 14px;
+        bottom: 12px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .92);
+        color: $du-ink;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+        max-width: 80%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .du-card-badge {
+        position: absolute;
+        z-index: 1;
+        top: 12px;
+        right: 12px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: $du-accent;
+        color: #1a1203;
+        font-size: .72rem;
+        font-weight: 800;
+    }
+    .du-card-body {
+        position: relative;
+        z-index: 1;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 18px 20px 18px;
+        gap: 8px;
+    }
+    .du-card-title {
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: $du-ink;
+        line-height: 1.3;
+        letter-spacing: -.01em;
+    }
+    .du-card-text {
+        font-size: .9rem;
+        line-height: 1.55;
+        color: $du-muted;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .du-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-size: .82rem;
+        color: $du-muted;
+        margin-top: 2px;
+        > span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    }
+    .du-card-progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+    }
+    .du-card-pct {
+        font-size: .8rem;
+        font-weight: 800;
+        color: $du-ink;
+    }
+    .du-card-cta {
+        margin-top: auto;
+        padding-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 800;
+        color: $du-primary;
+        transition: gap .2s ease;
+    }
+}
+
+// Course catalogue (category and search listings) as a card grid.
+.course_category_tree .courses,
+.frontpage-course-list-all .courses,
+.frontpage-course-list-enrolled .courses,
+#frontpage-course-list .courses,
+.course-search-result .courses,
+.courses.category-browse {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.du-coursebox.coursebox {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    min-height: 0;
+    > .du-card {
+        height: 100%;
+    }
+}
+.course_category_tree {
+    .category > .info > .categoryname,
+    .category .categoryname {
+        font-weight: 800;
+        color: $du-ink;
+    }
+    .category .category {
+        border: 1px solid $du-line;
+        border-radius: $du-radius;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        background: #fff;
+    }
+}
+.categorypicker,
+.coursesearchbox {
+    margin-bottom: 18px;
+}
+.paging,
+.paging-morelink {
+    margin-top: 18px;
+}
+
+// Progress ring.
+.du-ring {
+    --du-pct: 0;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient($du-accent unquote("calc(var(--du-pct) * 1%)"), rgba(255, 255, 255, .18) 0);
+    > span {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, .55);
+        backdrop-filter: blur(6px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        strong {
+            font-size: 1.7rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        small {
+            font-size: .75rem;
+            opacity: .85;
+            margin-top: 4px;
+        }
+    }
+}

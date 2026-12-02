@@ -1,0 +1,78 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_dipeouni/login
+
+    Login page: split screen or a centred card over an image.
+
+    Example context (json):
+    {
+        "output": {"doctype": "<!DOCTYPE html>", "htmlattributes": "lang=\"en\"", "page_title": "Test page", "favicon": "favicon.ico", "main_content": "<h1>Log in</h1>", "dipeouni_brand": {"haslogo": false, "initials": "MU", "fullname": "Modern University" } },
+        "login": {"image": "login.jpg", "split": true, "heading": "Welcome back", "text": "Log in", "sideheading": "Learn",
+                  "points": [{"text": "Study anywhere"}], "haspoints": true}
+    }
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+<div id="page-wrapper">
+    {{{ output.standard_top_of_body_html }}}
+    {{#login}}
+    <div id="page" class="du-login">
+        <aside class="du-login-visual" style="background-image:url('{{{image}}}')">
+            <div class="du-login-visual-inner">
+                {{#split}}
+                <h2>{{sideheading}}</h2>
+                {{#haspoints}}<ul>{{#points}}<li>{{text}}</li>{{/points}}</ul>{{/haspoints}}
+                {{/split}}
+            </div>
+        </aside>
+        <main id="page-content" class="du-login-main">
+            <div id="region-main-box">
+                <div id="region-main">
+                    <div class="du-login-card">
+                        {{#output.dipeouni_brand}}
+                        <a href="{{homeurl}}" class="du-login-brand">
+                            {{#haslogo}}<img src="{{logo}}" alt="{{fullname}}">{{/haslogo}}
+                            {{^haslogo}}<span class="du-monogram du-monogram-lg">{{initials}}</span>{{/haslogo}}
+                        </a>
+                        {{/output.dipeouni_brand}}
+                        <div class="du-login-welcome">
+                            <h1>{{heading}}</h1>
+                            <p>{{text}}</p>
+                        </div>
+                        {{{ output.main_content }}}
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    {{/login}}
+    <div class="du-footer-hooks du-login-hooks">
+        {{{ output.standard_footer_html }}}
+        {{{ output.standard_end_of_body_html }}}
+    </div>
+</div>
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

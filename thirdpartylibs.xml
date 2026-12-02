@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts/Manrope-latin.woff2</location>
+    <name>Manrope</name>
+    <version>4.505</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/sharanda/manrope</repository>
+  </library>
+  <library>
+    <location>fonts/Inter-latin.woff2</location>
+    <name>Inter</name>
+    <version>4.0</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/rsms/inter</repository>
+  </library>
+  <library>
+    <location>fonts/PlusJakartaSans-latin.woff2</location>
+    <name>Plus Jakarta Sans</name>
+    <version>2.7.1</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/tokotype/PlusJakartaSans</repository>
+  </library>
+</libraries>

@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_dipeouni/coursehero
+
+    Course home hero: cover, title, teachers, progress and a resume button.
+
+    Example context (json):
+    {
+        "name": "Introduction to Data Science", "category": "Science", "image": "", "pattern": "", "summary": "Learn the basics.",
+        "teachers": "Dr A. Mokoena", "hasteachers": true, "enrolled": true, "hasprogress": true, "progress": 40,
+        "sections": 6, "activities": 24, "tracked": 20, "done": 8, "hasresume": true,
+        "resume": {"url": "#", "name": "Week 3 reading"}, "started": true, "complete": false, "startdate": "1 February 2027"
+    }
+}}
+<section class="du-hero-course {{#editing}}du-hero-compact{{/editing}}">
+    <div class="du-hero-course-bg" {{#image}}style="background-image:url('{{{image}}}')"{{/image}}{{^image}}style="background-image:url('{{{pattern}}}')"{{/image}}></div>
+    <div class="du-hero-course-inner">
+        <div class="du-hero-course-copy">
+            {{#category}}<span class="du-chip">{{category}}</span>{{/category}}
+            <h1>{{name}}</h1>
+            {{^editing}}{{#summary}}<p class="du-hero-course-summary">{{summary}}</p>{{/summary}}{{/editing}}
+            <ul class="du-hero-meta">
+                {{#hasteachers}}<li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{{teachers}}</li>{{/hasteachers}}
+                <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>{{#str}}sectionscount, theme_dipeouni, {{sections}}{{/str}}</li>
+                <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>{{#str}}activitiescount, theme_dipeouni, {{activities}}{{/str}}</li>
+                {{#startdate}}<li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{startdate}}</li>{{/startdate}}
+            </ul>
+            <div class="du-hero-actions">
+                {{#hasresume}}
+                    <a class="btn du-btn" href="{{resume.url}}">{{#started}}{{#str}}resume, theme_dipeouni{{/str}}{{/started}}{{^started}}{{#str}}startcourse, theme_dipeouni{{/str}}{{/started}}
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+                    <span class="du-hero-next">{{#str}}upnext, theme_dipeouni{{/str}} <strong>{{resume.name}}</strong></span>
+                {{/hasresume}}
+                {{#complete}}<span class="du-done-pill">{{#str}}coursecomplete, theme_dipeouni{{/str}}</span>{{/complete}}
+            </div>
+        </div>
+        {{#hasprogress}}
+        <div class="du-hero-progress" role="img" aria-label="{{#str}}progresspercent, theme_dipeouni, {{progress}}{{/str}}">
+            <div class="du-ring" style="--du-pct: {{progress}}">
+                <span><strong>{{progress}}%</strong><small>{{#str}}complete, theme_dipeouni{{/str}}</small></span>
+            </div>
+            <p>{{progresslabel}}</p>
+        </div>
+        {{/hasprogress}}
+    </div>
+</section>

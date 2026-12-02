@@ -1,0 +1,97 @@
+// The theme overrides Boost rules that are themselves marked !important, so it needs the same weight.
+/* stylelint-disable declaration-no-important */
+// Colour tokens as CSS variables so the theme follows Moodle's light, dark and auto colour modes.
+// Bootstrap has already been compiled with the literal values from pre.scss; from here on the
+// theme's own rules use the variables below.
+:root,
+[data-bs-theme="light"] {
+    --du-ink: #{$du-ink};
+    --du-text: #{$du-text};
+    --du-muted: #{$du-muted};
+    --du-line: #{$du-line};
+    --du-surface: #{$du-surface};
+    --du-page: #fff;
+    --du-card: #fff;
+    --du-field: #fbfbfe;
+    --du-drawer: #fbfbfe;
+    --du-soft-btn: #f1f3f8;
+    --du-navbar: rgba(255, 255, 255, .86);
+    --du-on-ink: #fff;
+}
+
+[data-bs-theme="dark"] {
+    --du-ink: #e8eaf2;
+    --du-text: #b9c0cf;
+    --du-muted: #8e97aa;
+    --du-line: #283044;
+    --du-surface: #121826;
+    --du-page: #0d111b;
+    --du-card: #161c2a;
+    --du-field: #111624;
+    --du-drawer: #121826;
+    --du-soft-btn: #1f2738;
+    --du-navbar: rgba(13, 17, 27, .86);
+    --du-on-ink: #0d111b;
+    --bs-body-bg: #0d111b;
+    --bs-body-bg-rgb: 13, 17, 27;
+    --bs-body-color: #b9c0cf;
+    --bs-emphasis-color: #e8eaf2;
+    --bs-heading-color: #e8eaf2;
+    --bs-border-color: #283044;
+    color-scheme: dark;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+        color: var(--du-ink);
+    }
+    .card,
+    .list-group-item,
+    .modal-content,
+    .dropdown-menu,
+    .popover {
+        background-color: var(--du-card);
+        border-color: var(--du-line);
+    }
+    .form-control,
+    .form-select {
+        background-color: var(--du-field);
+        border-color: var(--du-line);
+        color: var(--du-ink);
+    }
+    .text-muted {
+        color: var(--du-muted) !important;
+    }
+    .activity-item,
+    .activity-item:not(.activityinline) {
+        background-color: var(--du-surface);
+    }
+    // Boost underlines prose links in dark mode (WCAG 1.4.1). Links in lists, cards and navigation are
+    // identified by layout, so they stay clean; links inside running text keep the underline.
+    #page-footer .du-footer-main a,
+    #region-main .du-card a,
+    #region-main .du-cat,
+    #region-main .activityname a,
+    #region-main .sectionname a,
+    #region-main .course-section-header a,
+    #region-main .coursename,
+    #region-main .dashboard-card a,
+    .courseindex-link {
+        text-decoration: none !important;
+    }
+}
+
+$du-ink: var(--du-ink);
+$du-text: var(--du-text);
+$du-muted: var(--du-muted);
+$du-line: var(--du-line);
+$du-surface: var(--du-surface);

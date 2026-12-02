@@ -1,0 +1,903 @@
+// The theme overrides Boost rules that are themselves marked !important, so it needs the same weight.
+/* stylelint-disable declaration-no-important */
+// DIPEO Modern University: home page, login and footer.
+
+// Home page.
+body.du-frontpage {
+    #page.drawers {
+        background: var(--du-page);
+        padding-left: 0;
+        padding-right: 0;
+    }
+    #page.drawers .main-inner,
+    .main-inner.du-home-inner {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+    }
+    #page.drawers > #page-footer.du-footer {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+.du-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 84px 0 120px;
+    color: rgba(255, 255, 255, .85);
+    background: $du-grad-dark;
+    &:before {
+        content: "";
+        position: absolute;
+        right: -200px;
+        top: -260px;
+        width: 720px;
+        height: 720px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($du-primary, .7), rgba($du-primary, 0) 68%);
+    }
+    &:after {
+        content: "";
+        position: absolute;
+        left: -160px;
+        bottom: -320px;
+        width: 620px;
+        height: 620px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($du-grad-end, .35), rgba($du-grad-end, 0) 68%);
+    }
+    .du-hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 56px;
+        align-items: center;
+    }
+    h1 {
+        color: #fff;
+        // stylelint-disable-next-line csstree/validator
+        font-size: clamp(2.3rem, 5vw, 3.9rem);
+        line-height: 1.04;
+        letter-spacing: -.035em;
+        margin: 20px 0 18px;
+    }
+    .du-lead {
+        font-size: 1.12rem;
+        line-height: 1.65;
+        max-width: 560px;
+    }
+    .du-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+    }
+}
+.du-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    max-width: 560px;
+    padding: 7px 7px 7px 18px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .5);
+    color: $du-muted;
+    input {
+        flex: 1;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font-size: 1rem;
+        color: $du-ink;
+        min-width: 0;
+        padding: 8px 0;
+    }
+    .du-btn {
+        border-radius: 999px;
+        padding: 10px 22px;
+    }
+}
+.du-hero-visual {
+    position: relative;
+}
+.du-hero-img {
+    height: 460px;
+    border-radius: 32px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7);
+    border: 6px solid rgba(255, 255, 255, .12);
+}
+.du-hero-float {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: var(--du-card);
+    color: $du-ink;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .55);
+    .du-fi {
+        font-weight: 800;
+        font-size: .98rem;
+    }
+    small {
+        color: $du-muted;
+        font-size: .8rem;
+    }
+}
+.du-hero-float-a {
+    left: -34px;
+    bottom: 46px;
+    border-left: 5px solid $du-accent;
+}
+.du-hero-float-b {
+    right: -18px;
+    top: 34px;
+    border-left: 5px solid $du-grad-end;
+}
+
+.du-stats {
+    margin-top: -54px;
+    position: relative;
+    z-index: 2;
+}
+.du-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--du-card);
+    border-radius: 22px;
+    box-shadow: $du-shadow-lg;
+    border: 1px solid $du-line;
+    overflow: hidden;
+    padding: 0;
+}
+.du-stat {
+    padding: 26px 28px;
+    border-right: 1px solid $du-line;
+    &:last-child {
+        border-right: 0;
+    }
+    strong {
+        display: block;
+        font-size: 2.1rem;
+        font-weight: 800;
+        line-height: 1.1;
+        background: $du-grad;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    span {
+        color: $du-muted;
+        font-weight: 600;
+        font-size: .9rem;
+    }
+}
+
+.du-sec {
+    padding: 88px 0;
+}
+.du-sec-tint {
+    background: linear-gradient(180deg, $du-surface 0%, var(--du-page) 100%);
+}
+.du-sec-dark {
+    background: $du-grad-dark;
+    color: rgba(255, 255, 255, .8);
+    h2 {
+        color: #fff;
+    }
+}
+.du-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.du-cat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px;
+    border-radius: $du-radius + 4;
+    background: var(--du-card);
+    border: 1px solid $du-line;
+    box-shadow: $du-shadow-sm;
+    color: $du-ink;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $du-shadow;
+        border-color: var(--du-tone);
+        color: $du-ink;
+    }
+}
+.du-cat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #fff;
+    background: var(--du-tone);
+    box-shadow: 0 10px 20px -10px var(--du-tone);
+}
+.du-cat-name {
+    font-weight: 800;
+    font-size: 1.02rem;
+}
+.du-cat-count {
+    font-size: .85rem;
+    color: $du-muted;
+    font-weight: 600;
+}
+.du-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.du-feature {
+    padding: 28px;
+    border-radius: $du-radius + 4;
+    background: var(--du-card);
+    border: 1px solid $du-line;
+    box-shadow: $du-shadow-sm;
+    transition: transform .2s ease, box-shadow .2s ease;
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $du-shadow;
+    }
+    h3 {
+        font-size: 1.12rem;
+        margin: 16px 0 6px;
+    }
+    p {
+        margin: 0;
+        font-size: .93rem;
+        line-height: 1.6;
+        color: $du-muted;
+    }
+}
+.du-feature-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--du-tone);
+    background: color-mix(in srgb, var(--du-tone) 12%, var(--du-card));
+}
+.du-quote-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.du-quote {
+    margin: 0;
+    padding: 28px;
+    border-radius: $du-radius + 4;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(6px);
+    blockquote {
+        color: #fff;
+        font-size: 1.02rem;
+        line-height: 1.65;
+        margin: 10px 0 20px;
+    }
+    figcaption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        strong {
+            display: block;
+            color: #fff;
+        }
+        small {
+            color: rgba(255, 255, 255, .7);
+        }
+    }
+}
+.du-quote-mark {
+    color: $du-accent;
+}
+.du-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    background: $du-grad;
+    flex: none;
+}
+.du-partners {
+    padding: 46px 0;
+    border-top: 1px solid $du-line;
+    border-bottom: 1px solid $du-line;
+}
+.du-partners-title {
+    text-align: center;
+    color: $du-muted;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .78rem;
+    margin-bottom: 22px;
+}
+.du-partner-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px 48px;
+    img {
+        max-height: 42px;
+        max-width: 150px;
+        filter: grayscale(1);
+        opacity: .65;
+        transition: all .2s ease;
+        &:hover {
+            filter: none;
+            opacity: 1;
+        }
+    }
+}
+.du-cta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 50px 56px;
+    border-radius: 30px;
+    color: rgba(255, 255, 255, .85);
+    background: $du-grad;
+    box-shadow: $du-shadow-lg;
+    &:after {
+        content: "";
+        position: absolute;
+        right: -90px;
+        top: -140px;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($du-accent, .6), rgba($du-accent, 0) 70%);
+    }
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+    h2 {
+        color: #fff;
+        // stylelint-disable-next-line csstree/validator
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        margin-bottom: 8px;
+    }
+    p {
+        margin: 0;
+        max-width: 620px;
+        font-size: 1.04rem;
+    }
+    .du-btn {
+        background: #fff;
+        border-color: #fff;
+        color: #0f172a !important;
+        &:hover {
+            background: $du-ink !important;
+            border-color: $du-ink !important;
+            color: var(--du-on-ink) !important;
+        }
+    }
+}
+.du-home-content {
+    padding-bottom: 20px;
+    #region-main {
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+}
+
+// Login.
+body.du-login-page {
+    background: $du-surface;
+}
+body.du-login-page #page.du-login {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none;
+}
+.du-login-visual {
+    position: relative;
+    background-color: $du-dark;
+    background-size: cover;
+    background-position: center;
+    &:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, rgba($du-dark, .25) 0%, rgba($du-dark, .55) 55%, rgba($du-dark, .92) 100%);
+    }
+}
+.du-login-visual-inner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px;
+    color: #fff;
+    h2 {
+        color: #fff;
+        // stylelint-disable-next-line csstree/validator
+        font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+        max-width: 520px;
+        margin-bottom: 16px;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    li {
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    li:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: $du-accent;
+        box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .35);
+    }
+}
+.du-login-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+.du-login-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 36px 28px;
+    background: var(--du-card);
+    border-radius: 26px;
+    box-shadow: $du-shadow-lg;
+    border: 1px solid $du-line;
+    &:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 6px;
+        border-radius: 26px 26px 0 0;
+        background: $du-grad;
+    }
+}
+.du-login-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    img {
+        max-height: 72px;
+        max-width: 220px;
+    }
+}
+.du-login-welcome {
+    text-align: center;
+    margin-bottom: 20px;
+    h1 {
+        font-size: 1.75rem;
+        margin: 6px 0 4px;
+    }
+    p {
+        color: $du-muted;
+        margin: 0;
+    }
+}
+body.du-login-centered #page.du-login {
+    display: block !important;
+    position: relative;
+}
+body.du-login-centered .du-login-visual {
+    position: fixed;
+    inset: 0;
+}
+body.du-login-centered .du-login-main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+.du-loginform {
+    label {
+        display: block;
+        color: $du-ink;
+        font-weight: 700;
+        font-size: .88rem;
+        margin: 0;
+    }
+    .form-control {
+        min-height: 50px;
+        font-size: 1rem;
+        margin: 5px 0 14px;
+        background: var(--du-field);
+    }
+    .login-form-password .input-group {
+        margin: 5px 0 14px;
+        .form-control {
+            margin: 0;
+        }
+    }
+    #loginbtn {
+        width: 100%;
+        min-height: 52px;
+        font-size: 1.02rem;
+        margin-top: 4px;
+    }
+    .login-form-forgotpassword {
+        text-align: center;
+        margin-top: 14px;
+        a {
+            font-weight: 600;
+        }
+    }
+    .login-divider {
+        border-top: 1px solid $du-line;
+        margin: 18px 0;
+    }
+    .du-login-meta {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 8px;
+    }
+    .du-cookies {
+        font-size: .8rem;
+        color: $du-muted;
+        padding: 0;
+    }
+}
+.du-login-hooks {
+    display: none;
+}
+
+// Footer.
+.du-footer {
+    position: relative;
+    color: rgba(255, 255, 255, .7);
+    background: $du-dark;
+    &:before {
+        content: "";
+        display: block;
+        height: 4px;
+        background: $du-grad;
+    }
+    .du-footer-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+        gap: 36px;
+        padding: 60px 22px 38px;
+    }
+    .du-footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+    .du-footer-logo {
+        display: inline-flex;
+        background: #fff;
+        border-radius: 12px;
+        padding: 6px 8px;
+        img {
+            max-height: 40px;
+            max-width: 160px;
+        }
+    }
+    .du-footer-about p {
+        margin: 16px 0 18px;
+        font-size: .92rem;
+        line-height: 1.7;
+        max-width: 380px;
+    }
+    h3 {
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        li {
+            margin-bottom: 10px;
+            font-size: .92rem;
+        }
+        a {
+            color: rgba(255, 255, 255, .75);
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+    .du-social {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        a {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .14);
+            &:hover {
+                background: $du-primary;
+                border-color: $du-primary;
+            }
+        }
+    }
+    .du-footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        padding: 20px 22px 26px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: .85rem;
+        color: rgba(255, 255, 255, .55);
+        a {
+            color: mix($du-accent, #fff, 70%);
+            font-weight: 700;
+        }
+    }
+    .du-footer-hooks {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 22px 22px;
+        font-size: .8rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        a {
+            color: rgba(255, 255, 255, .7);
+        }
+    }
+    .du-helpbtn {
+        background: $du-primary;
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+        position: fixed;
+    }
+}
+#page.drawers > #page-footer.du-footer {
+    margin-left: -16px;
+    margin-right: -16px;
+}
+
+@include media-breakpoint-up(lg) {
+    #page.drawers > #page-footer.du-footer {
+        margin-left: -3rem;
+        margin-right: -3rem;
+    }
+    #page.drawers.show-drawer-left > #page-footer.du-footer {
+        margin-left: -1rem;
+    }
+    #page.drawers.show-drawer-right > #page-footer.du-footer {
+        margin-right: -1rem;
+    }
+}
+
+// Responsive.
+@media (max-width: 1199.98px) {
+    .du-grid-3,
+    .du-feature-grid,
+    .du-quote-grid,
+    .course_category_tree .courses,
+    .frontpage-course-list-all .courses,
+    .course-search-result .courses {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .du-cat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .du-footer .du-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .du-hero .du-hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .du-hero-img {
+        height: 300px;
+    }
+    .du-hero-float-a {
+        left: 12px;
+    }
+    .du-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .du-stat:nth-child(2) {
+        border-right: 0;
+    }
+    .du-stat:nth-child(-n+2) {
+        border-bottom: 1px solid $du-line;
+    }
+    .du-hero-course-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 26px;
+    }
+    body.du-login-page #page.du-login {
+        grid-template-columns: 1fr;
+    }
+    .du-login-visual {
+        min-height: 260px;
+    }
+    .du-login-visual-inner {
+        padding: 26px;
+    }
+    .du-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 38px 30px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .du-grid-3,
+    .du-feature-grid,
+    .du-quote-grid,
+    .du-cat-grid,
+    .course_category_tree .courses,
+    .frontpage-course-list-all .courses,
+    .course-search-result .courses {
+        grid-template-columns: 1fr;
+    }
+    .du-sec {
+        padding: 58px 0;
+    }
+    .du-hero {
+        padding: 56px 0 100px;
+    }
+    .du-hero-float {
+        display: none;
+    }
+    .du-welcome {
+        padding: 26px 22px;
+    }
+    .du-welcome-stats > div {
+        min-width: 0;
+        flex: 1;
+    }
+    .du-strip {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .du-footer .du-footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .du-login-card {
+        padding: 30px 22px 22px;
+    }
+    #page-header {
+        padding: 20px !important;
+    }
+}
+
+// Moodle 5.3 core login form inside the theme's login card.
+.du-login-card .loginform {
+    h1 {
+        text-align: center;
+        font-size: 1.75rem;
+        margin: 6px 0 4px;
+    }
+    > p.text-muted {
+        text-align: center;
+    }
+    .form-label {
+        color: $du-ink;
+        font-weight: 700;
+        font-size: .88rem;
+    }
+    .login-input-wrapper {
+        position: relative;
+        .form-control {
+            min-height: 50px;
+            margin: 0;
+            background: var(--du-field);
+            padding-inline-start: 2.9rem;
+        }
+        .login-input-icon {
+            position: absolute;
+            inset-inline-start: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $du-muted;
+            pointer-events: none;
+            z-index: 6;
+            line-height: 1;
+            .icon {
+                margin: 0;
+                width: 16px;
+                height: 16px;
+                font-size: 16px;
+            }
+        }
+    }
+    .toggle-sensitive-wrapper .toggle-sensitive-btn {
+        background: var(--du-field);
+        border-color: $input-border-color;
+        border-inline-start: none;
+        color: $du-muted;
+    }
+    #loginbtn {
+        min-height: 52px;
+        font-size: 1.02rem;
+    }
+    .login-separator {
+        color: $du-muted;
+        font-size: .85rem;
+    }
+    .login-identityprovider-btn {
+        border-radius: $border-radius;
+        width: 100%;
+    }
+    .login-cookiesnotice .btn-link {
+        font-size: .8rem;
+        color: $du-muted;
+    }
+}
+
+// Moodle's own "Available courses" list on the site home: show it as a card grid.
+#frontpage-available-course-list,
+#frontpage-course-list {
+    .courses {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 24px;
+        margin: 0 0 32px;
+    }
+    .courses > .coursebox {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        width: auto;
+    }
+    .paging,
+    .paging-morelink {
+        grid-column: 1 / -1;
+    }
+}

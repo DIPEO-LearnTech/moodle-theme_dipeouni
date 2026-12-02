@@ -1,0 +1,512 @@
+// The theme overrides Boost rules that are themselves marked !important, so it needs the same weight.
+/* stylelint-disable declaration-no-important */
+// DIPEO Modern University: base layer (replaces the classic Moodle look).
+
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: $du-font;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #fff;
+    letter-spacing: -.005em;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    color: $du-ink;
+    letter-spacing: -.02em;
+}
+a {
+    text-decoration: none;
+    transition: color .15s ease;
+}
+a:hover {
+    text-decoration: none;
+}
+::selection {
+    background: rgba($du-primary, .18);
+}
+:focus-visible {
+    outline: 3px solid rgba($du-primary, .45);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.du-wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+// Buttons.
+.btn {
+    font-weight: 700;
+    border-radius: $border-radius;
+    transition: all .18s ease;
+    letter-spacing: -.005em;
+}
+.btn-primary,
+.du-btn {
+    background: $du-primary;
+    border: 2px solid $du-primary;
+    color: #fff !important;
+    box-shadow: 0 8px 18px -8px rgba($du-primary, .7);
+    &:hover,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+        background: $du-primary-dark !important;
+        border-color: $du-primary-dark !important;
+        color: #fff !important;
+        transform: translateY(-1px);
+    }
+}
+.du-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+}
+.du-btn-lg {
+    padding: 14px 28px;
+    font-size: 1.02rem;
+}
+.du-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 2px solid rgba(255, 255, 255, .45);
+    color: #fff !important;
+    background: rgba(255, 255, 255, .06);
+    &:hover {
+        background: rgba(255, 255, 255, .14);
+    }
+}
+.btn-secondary,
+.btn-outline-secondary {
+    background: #f1f3f8;
+    border-color: #f1f3f8;
+    color: $du-ink;
+    &:hover {
+        background: #e6e9f2;
+        border-color: #e6e9f2;
+        color: $du-ink;
+    }
+}
+.btn-outline-primary {
+    border-width: 2px;
+    color: $du-primary;
+    &:hover {
+        background: $du-primary;
+        color: #fff;
+    }
+}
+.btn-link {
+    font-weight: 600;
+}
+
+// Header.
+.navbar.fixed-top.du-navbar {
+    height: $navbar-height;
+    padding: 0;
+    background: rgba(255, 255, 255, .86) !important;
+    backdrop-filter: saturate(1.6) blur(14px);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    border-bottom: 1px solid rgba(230, 232, 240, .9);
+    box-shadow: none;
+    .du-navbar-inner {
+        height: 100%;
+        padding: 0 22px;
+    }
+    .du-brand {
+        gap: 10px;
+    }
+    .du-logo {
+        height: 42px;
+        width: auto;
+    }
+    .du-brand-text {
+        flex-direction: column;
+        line-height: 1.1;
+    }
+    .du-brand-name {
+        font-weight: 800;
+        color: $du-ink;
+        font-size: 1.02rem;
+        letter-spacing: -.01em;
+    }
+    .du-brand-tag {
+        font-size: .7rem;
+        font-weight: 700;
+        color: $du-muted;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        margin-top: 2px;
+    }
+    .primary-navigation .navigation {
+        height: $navbar-height;
+    }
+    .moremenu .more-nav {
+        min-height: $navbar-height;
+        align-items: center;
+        align-content: center;
+    }
+    .primary-navigation .navigation .nav-link {
+        height: auto;
+        padding: 8px 14px;
+        margin: 0 2px;
+        border-radius: 999px;
+        color: $du-ink;
+        font-weight: 600;
+        border: 0 !important;
+        &:hover {
+            background: $du-primary-soft;
+            color: $du-primary;
+        }
+        &.active {
+            background: $du-ink;
+            color: #fff;
+        }
+    }
+    .moremenu .dropdownmoremenu > .dropdown-toggle {
+        height: auto;
+    }
+    .du-usernav {
+        align-items: center;
+        gap: 4px;
+    }
+    .du-iconbtn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        color: $du-ink;
+        &:hover {
+            background: $du-primary-soft;
+            color: $du-primary;
+        }
+    }
+    .popover-region-toggle,
+    .nav-link {
+        color: $du-ink;
+    }
+    .userinitials {
+        border-radius: 50%;
+        background: $du-grad;
+        color: #fff;
+        font-weight: 800;
+        border: 0;
+        width: 38px;
+        height: 38px;
+    }
+    .avatar.current {
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba($du-primary, .45);
+    }
+    .editmode-switch-form {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 6px;
+        .form-check-label {
+            margin: 0;
+            font-weight: 600;
+            color: $du-ink;
+        }
+    }
+    .du-navcta {
+        margin-left: 10px;
+        padding: 9px 18px;
+    }
+}
+.du-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: $du-grad;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: .02em;
+    box-shadow: 0 8px 18px -8px rgba($du-primary, .8);
+    flex: none;
+}
+.du-monogram-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    font-size: 1.4rem;
+}
+#page.drawers {
+    margin-top: $navbar-height;
+}
+.drawer.drawer-left,
+.drawer.drawer-right {
+    top: $navbar-height;
+    height: unquote("calc(100% - #{$navbar-height})");
+}
+.drawer {
+    background: #fbfbfe;
+    border-color: $du-line !important;
+}
+.dropdown-menu {
+    border: 1px solid $du-line;
+    border-radius: $du-radius;
+    box-shadow: $du-shadow;
+    padding: 6px;
+    .dropdown-item {
+        border-radius: $border-radius;
+        font-weight: 500;
+        padding: 8px 12px;
+        &:hover,
+        &:focus {
+            background: $du-primary-soft;
+            color: $du-primary;
+        }
+        &.active,
+        &:active {
+            background: $du-primary;
+            color: #fff;
+        }
+    }
+}
+
+// Page header: a gradient banner.
+#page-header {
+    position: relative;
+    overflow: hidden;
+    margin: 22px 0 22px;
+    padding: 28px 32px 24px !important;
+    border-radius: $du-radius + 6;
+    background: $du-grad;
+    color: #fff;
+    box-shadow: $du-shadow;
+    &:before {
+        content: "";
+        position: absolute;
+        right: -120px;
+        top: -160px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($du-accent, .55), rgba($du-accent, 0) 70%);
+        pointer-events: none;
+    }
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+    h1,
+    h2,
+    .h1,
+    .h2 {
+        color: #fff;
+        font-weight: 800;
+    }
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 6px;
+        .breadcrumb-item,
+        .breadcrumb-item a,
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, .82);
+            font-weight: 600;
+            font-size: .85rem;
+        }
+    }
+    .page-context-header,
+    a {
+        color: #fff;
+    }
+    .btn {
+        background: rgba(255, 255, 255, .16);
+        border-color: transparent;
+        color: #fff;
+    }
+}
+
+// Tabs and secondary navigation as pills.
+.secondary-navigation {
+    .navigation {
+        border-bottom: 0;
+    }
+    .nav-tabs,
+    .more-nav {
+        border: 0;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+    .nav-tabs .nav-link {
+        border: 1px solid $du-line !important;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 600;
+        color: $du-ink;
+        background: #fff;
+        &:hover {
+            background: $du-primary-soft;
+            color: $du-primary;
+        }
+        &.active {
+            background: $du-ink;
+            color: #fff;
+            border-color: $du-ink !important;
+        }
+    }
+}
+.nav-tabs:not(.more-nav) {
+    border-bottom: 1px solid $du-line;
+    .nav-link {
+        border: 0;
+        border-bottom: 3px solid transparent;
+        color: $du-muted;
+        font-weight: 600;
+        &.active {
+            color: $du-primary;
+            border-bottom-color: $du-primary;
+            background: transparent;
+        }
+    }
+}
+.nav-pills .nav-link.active {
+    background: $du-primary;
+}
+
+// Surfaces.
+.card,
+.block {
+    border: 1px solid $du-line;
+    border-radius: $du-radius;
+    box-shadow: $du-shadow-sm;
+}
+.block .card-title,
+.block h5 {
+    font-weight: 800;
+    color: $du-ink;
+}
+.alert {
+    border-radius: $border-radius;
+    border: 0;
+    box-shadow: $du-shadow-sm;
+}
+.alert-info {
+    background: $du-primary-soft;
+    color: $du-ink;
+}
+.badge {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: .4em .75em;
+}
+.progress {
+    border-radius: 999px;
+    background: #edeff5;
+    height: 8px;
+}
+.progress-bar {
+    background: $du-grad;
+}
+.modal-content {
+    border: 0;
+    border-radius: $du-radius + 4;
+    box-shadow: $du-shadow-lg;
+}
+.modal-header {
+    border-bottom-color: $du-line;
+}
+.popover {
+    border-radius: $du-radius;
+    border-color: $du-line;
+    box-shadow: $du-shadow;
+}
+
+// Forms.
+.form-control,
+.custom-select,
+.form-select {
+    border-radius: $border-radius;
+    min-height: 44px;
+    border-color: #d9dde7;
+    &:focus {
+        border-color: $du-primary;
+        box-shadow: 0 0 0 4px rgba($du-primary, .14);
+    }
+}
+.form-check-input:checked,
+.custom-control-input:checked ~ .custom-control-label::before {
+    background-color: $du-primary;
+    border-color: $du-primary;
+}
+.mform fieldset.collapsible legend a,
+.mform legend {
+    font-weight: 800;
+    color: $du-ink;
+}
+
+// Tables.
+table.generaltable,
+.table {
+    border-color: $du-line;
+    thead th {
+        background: $du-surface;
+        color: $du-ink;
+        font-weight: 700;
+        border-bottom: 1px solid $du-line;
+        font-size: .85rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+    td,
+    th {
+        padding: .7rem .8rem;
+        vertical-align: middle;
+    }
+}
+#region-main {
+    overflow-x: auto;
+}
+
+// Course index drawer.
+.courseindex {
+    .courseindex-section-title a,
+    .courseindex-link {
+        color: $du-ink;
+        font-weight: 600;
+    }
+    .courseindex-item.pageitem {
+        background: $du-primary-soft;
+        border-radius: $border-radius;
+        a {
+            color: $du-primary;
+        }
+    }
+    .courseindex-section {
+        border-radius: $border-radius;
+    }
+}

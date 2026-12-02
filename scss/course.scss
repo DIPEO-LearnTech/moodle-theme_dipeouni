@@ -1,0 +1,426 @@
+// The theme overrides Boost rules that are themselves marked !important, so it needs the same weight.
+/* stylelint-disable declaration-no-important */
+// DIPEO Modern University: course template, activities and dashboard.
+
+// Course hero.
+.du-hero-course {
+    position: relative;
+    overflow: hidden;
+    margin: 22px 0 24px;
+    border-radius: $du-radius + 10;
+    color: #fff;
+    background: $du-dark;
+    box-shadow: $du-shadow-lg;
+}
+.du-hero-course-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.03);
+    &:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(100deg, rgba($du-dark, .96) 0%, rgba($du-dark, .86) 45%, rgba($du-dark, .45) 100%),
+            linear-gradient(0deg, rgba($du-primary, .35), rgba($du-primary, 0));
+    }
+}
+.du-hero-course-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    padding: 40px 42px;
+}
+.du-hero-course-copy {
+    max-width: 720px;
+    h1 {
+        color: #fff;
+        // stylelint-disable-next-line csstree/validator
+        font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+        line-height: 1.12;
+        margin: 14px 0 10px;
+    }
+    .du-hero-course-summary {
+        color: rgba(255, 255, 255, .82);
+        font-size: 1rem;
+        line-height: 1.6;
+        max-width: 640px;
+    }
+}
+.du-hero-meta {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: rgba(255, 255, 255, .85);
+        font-size: .9rem;
+        font-weight: 600;
+    }
+}
+.du-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+    .du-btn {
+        background: $du-accent;
+        border-color: $du-accent;
+        color: #1a1203 !important;
+        box-shadow: 0 10px 24px -10px rgba($du-accent, .9);
+        &:hover {
+            background: darken($du-accent, 6%) !important;
+            border-color: darken($du-accent, 6%) !important;
+            color: #1a1203 !important;
+        }
+    }
+}
+.du-hero-next {
+    color: rgba(255, 255, 255, .78);
+    font-size: .9rem;
+    strong {
+        color: #fff;
+    }
+}
+.du-done-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, .2);
+    border: 1px solid rgba(74, 222, 128, .5);
+    color: #bbf7d0;
+    font-weight: 800;
+    font-size: .85rem;
+}
+.du-hero-progress {
+    flex: none;
+    text-align: center;
+    p {
+        margin: 10px 0 0;
+        color: rgba(255, 255, 255, .8);
+        font-size: .85rem;
+        font-weight: 600;
+    }
+}
+.du-hero-compact {
+    .du-hero-course-inner {
+        padding: 22px 28px;
+    }
+    .du-hero-course-copy h1 {
+        font-size: 1.6rem;
+        margin: 8px 0 4px;
+    }
+    .du-hero-actions,
+    .du-hero-progress {
+        display: none;
+    }
+}
+
+// Course content: modules as cards with numbered badges and modern activity rows.
+.course-content {
+    ul.topics,
+    ul.weeks {
+        counter-reset: dusection;
+    }
+    li.section.course-section {
+        border: 0;
+        padding: 0;
+        margin-bottom: 18px;
+    }
+    .section-item {
+        border: 1px solid $du-line !important;
+        border-radius: $du-radius + 4 !important;
+        background: #fff;
+        box-shadow: $du-shadow-sm;
+        padding: 18px 22px !important;
+        transition: box-shadow .2s ease;
+        &:hover {
+            box-shadow: $du-shadow;
+        }
+    }
+    li.section:not(#section-0) .course-section-header .sectionname:before {
+        counter-increment: dusection;
+        content: counter(dusection, decimal-leading-zero);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        margin-right: 12px;
+        border-radius: 12px;
+        background: $du-grad;
+        color: #fff;
+        font-size: .85rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        vertical-align: middle;
+        flex: none;
+    }
+    .course-section-header {
+        align-items: center;
+        .sectionname {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: $du-ink;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            a {
+                color: $du-ink;
+            }
+        }
+    }
+    .icons-collapse-expand {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: $du-surface;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .summarytext,
+    .section_availability {
+        color: $du-muted;
+    }
+    .section .activity {
+        border: 0 !important;
+    }
+    .activity-item {
+        border: 1px solid transparent !important;
+        border-radius: $du-radius !important;
+        padding: 12px 14px !important;
+        transition: background .15s ease, border-color .15s ease;
+        &:hover {
+            background: $du-primary-tint;
+            border-color: $du-line !important;
+        }
+    }
+    .activityiconcontainer {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+    }
+    .activityname a,
+    .instancename {
+        font-weight: 700;
+        color: $du-ink;
+    }
+    .activity-altcontent,
+    .description {
+        color: $du-muted;
+    }
+    .completion-info .btn,
+    [data-region="completion-info"] .btn,
+    .activity-completion .btn {
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: .8rem;
+    }
+    .btn-success,
+    .completion-info .btn-success {
+        background: rgba(22, 163, 74, .12);
+        color: $du-success;
+        border-color: transparent;
+    }
+    .badge.rounded-pill,
+    .activity-dates {
+        font-size: .78rem;
+    }
+}
+.course-content .section .section-summary,
+.course-content .single-section {
+    border-radius: $du-radius;
+}
+
+// Activity pages.
+.du-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 18px 0 4px;
+    padding: 12px 18px;
+    border: 1px solid $du-line;
+    border-radius: $du-radius;
+    background: #fff;
+    box-shadow: $du-shadow-sm;
+}
+.du-strip-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: $du-ink;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    &:hover {
+        color: $du-primary;
+    }
+}
+.du-strip-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 220px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: $du-muted;
+}
+.activity-header {
+    border-radius: $du-radius;
+}
+.activity-navigation {
+    margin-top: 28px;
+    .btn,
+    a {
+        border-radius: 999px;
+        font-weight: 700;
+    }
+    #prev-activity-link,
+    #next-activity-link {
+        background: $du-surface;
+        color: $du-ink;
+        padding: 10px 18px;
+        border: 1px solid $du-line;
+        &:hover {
+            background: $du-primary;
+            color: #fff;
+            border-color: $du-primary;
+        }
+    }
+    .urlselect select {
+        border-radius: 999px;
+    }
+}
+
+// Dashboard banner.
+.du-welcome {
+    position: relative;
+    overflow: hidden;
+    margin: 22px 0 22px;
+    padding: 34px 38px;
+    border-radius: $du-radius + 10;
+    color: #fff;
+    background: $du-grad-dark;
+    box-shadow: $du-shadow;
+    &:before {
+        content: "";
+        position: absolute;
+        right: -140px;
+        top: -180px;
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($du-primary, .65), rgba($du-primary, 0) 70%);
+    }
+    &:after {
+        content: "";
+        position: absolute;
+        left: 30%;
+        bottom: -220px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($du-accent, .35), rgba($du-accent, 0) 70%);
+    }
+}
+.du-welcome-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    h1 {
+        color: #fff;
+        // stylelint-disable-next-line csstree/validator
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        margin: 0 0 6px;
+    }
+    p {
+        color: rgba(255, 255, 255, .8);
+        margin: 0;
+        font-size: 1.02rem;
+    }
+}
+.du-welcome-stats {
+    display: flex;
+    gap: 12px;
+    > div {
+        min-width: 120px;
+        padding: 14px 18px;
+        border-radius: $du-radius;
+        background: rgba(255, 255, 255, .1);
+        border: 1px solid rgba(255, 255, 255, .16);
+        backdrop-filter: blur(6px);
+    }
+    strong {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+    span {
+        font-size: .8rem;
+        font-weight: 600;
+        opacity: .85;
+    }
+}
+.du-continue {
+    margin-bottom: 30px;
+    .du-section-head {
+        margin-bottom: 18px;
+        h2 {
+            font-size: 1.35rem;
+        }
+    }
+}
+body.du-has-dashboard #page-header {
+    display: none;
+}
+
+// My courses and the dashboard course overview block.
+.block_myoverview .dashboard-card-deck .dashboard-card,
+.block_myoverview .card.dashboard-card {
+    border-radius: $du-radius + 4 !important;
+    overflow: hidden;
+    border: 1px solid $du-line;
+    box-shadow: $du-shadow-sm;
+    transition: transform .2s ease, box-shadow .2s ease;
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: $du-shadow-lg;
+    }
+    .card-img-top,
+    .card-img {
+        height: 150px;
+    }
+    .coursename,
+    .multiline {
+        font-weight: 800;
+        color: $du-ink;
+    }
+}
+.block_myoverview .list-group-item {
+    border-radius: $du-radius;
+    margin-bottom: 10px;
+    border: 1px solid $du-line;
+}
+.block_timeline .list-group-item,
+.block_calendar_upcoming .event {
+    border-radius: $border-radius;
+}

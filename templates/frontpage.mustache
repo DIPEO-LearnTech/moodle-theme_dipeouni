@@ -1,0 +1,197 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_dipeouni/frontpage
+
+    University landing page.
+
+    Example context (json):
+    {"output": {"doctype": "<!DOCTYPE html>", "htmlattributes": "lang=\"en\"", "page_title": "Test page", "favicon": "favicon.ico", "main_content": "<h1>Home</h1>"}, "hasstats": false, "hascourses": false, "hascategories": false, "hasfeatures": false,
+     "hastestimonials": false, "haspartners": false}
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+<div id="page-wrapper" class="d-print-block">
+    {{{ output.standard_top_of_body_html }}}
+    {{> theme_boost/navbar }}
+    {{#hasblocks}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-blocks{{/id}}
+            {{$drawerclasses}}drawer drawer-right{{#blockdraweropen}} show{{/blockdraweropen}}{{/drawerclasses}}
+            {{$drawercontent}}<div class="d-print-none">{{{ addblockbutton }}}{{{ sidepreblocks }}}</div>{{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
+            {{$drawerstate}}show-drawer-right{{/drawerstate}}
+            {{$tooltipplacement}}left{{/tooltipplacement}}
+            {{$drawercloseonresize}}1{{/drawercloseonresize}}
+            {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
+        {{/ theme_boost/drawer}}
+    {{/hasblocks}}
+
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers du-home {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
+        <div id="topofscroll" class="main-inner du-home-inner">
+            {{#hasblocks}}
+            <div class="drawer-toggles d-flex">
+                <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
+                    <button class="btn icon-no-margin" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-blocks"
+                        data-toggle="tooltip" data-placement="right" title="{{#str}}opendrawerblocks, core{{/str}}">
+                        <span class="sr-only">{{#str}}opendrawerblocks, core{{/str}}</span>{{#pix}}t/blocks_drawer, core{{/pix}}
+                    </button>
+                </div>
+            </div>
+            {{/hasblocks}}
+
+            {{#hero}}
+            <section class="du-hero">
+                <div class="du-wrap du-hero-grid">
+                    <div class="du-hero-copy">
+                        <span class="du-kicker">{{kicker}}</span>
+                        <h1>{{heading}}</h1>
+                        <p class="du-lead">{{text}}</p>
+                        {{#search}}
+                        <form class="du-search" action="{{searchurl}}" method="get" role="search">
+                            <label for="du-hero-search" class="sr-only">{{#str}}searchcourses, core{{/str}}</label>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                            <input type="text" id="du-hero-search" name="search" placeholder="{{#str}}searchplaceholder, theme_dipeouni{{/str}}">
+                            <button type="submit" class="btn du-btn">{{#str}}search, core{{/str}}</button>
+                        </form>
+                        {{/search}}
+                        <div class="du-actions">
+                            <a class="btn du-btn" href="{{button1url}}">{{button1}}</a>
+                            <a class="btn du-btn-ghost" href="{{button2url}}">{{button2}}</a>
+                        </div>
+                    </div>
+                    <div class="du-hero-visual">
+                        <div class="du-hero-img" style="background-image:url('{{{image}}}')"></div>
+                        <div class="du-hero-float du-hero-float-a"><span class="du-fi">{{#str}}heroflot1title, theme_dipeouni{{/str}}</span><small>{{#str}}heroflot1text, theme_dipeouni{{/str}}</small></div>
+                        <div class="du-hero-float du-hero-float-b"><span class="du-fi">{{#str}}heroflot2title, theme_dipeouni{{/str}}</span><small>{{#str}}heroflot2text, theme_dipeouni{{/str}}</small></div>
+                    </div>
+                </div>
+            </section>
+            {{/hero}}
+
+            {{#hasstats}}
+            <section class="du-stats">
+                <div class="du-wrap du-stats-grid">
+                    {{#stats}}<div class="du-stat"><strong>{{value}}</strong><span>{{label}}</span></div>{{/stats}}
+                </div>
+            </section>
+            {{/hasstats}}
+
+            {{#hascourses}}
+            <section class="du-sec">
+                <div class="du-wrap">
+                    <div class="du-section-head">
+                        <div><span class="du-eyebrow">{{#str}}eyebrowcourses, theme_dipeouni{{/str}}</span><h2>{{coursesheading}}</h2></div>
+                        <a class="du-link" href="{{allcoursesurl}}">{{#str}}viewallcourses, theme_dipeouni{{/str}}</a>
+                    </div>
+                    <div class="du-grid du-grid-3">{{#courses}}{{> theme_dipeouni/coursecard }}{{/courses}}</div>
+                </div>
+            </section>
+            {{/hascourses}}
+
+            {{#hascategories}}
+            <section class="du-sec du-sec-tint">
+                <div class="du-wrap">
+                    <div class="du-section-head du-center"><div><span class="du-eyebrow">{{#str}}eyebrowcategories, theme_dipeouni{{/str}}</span><h2>{{categoriesheading}}</h2></div></div>
+                    <div class="du-cat-grid">
+                        {{#categories}}
+                        <a class="du-cat du-tone-{{n}}" href="{{url}}">
+                            <span class="du-cat-icon">{{initial}}</span>
+                            <span class="du-cat-name">{{name}}</span>
+                            <span class="du-cat-count">{{#str}}coursescount, theme_dipeouni, {{count}}{{/str}}</span>
+                        </a>
+                        {{/categories}}
+                    </div>
+                </div>
+            </section>
+            {{/hascategories}}
+
+            {{#hasfeatures}}
+            <section class="du-sec">
+                <div class="du-wrap">
+                    <div class="du-section-head du-center"><div><span class="du-eyebrow">{{#str}}eyebrowfeatures, theme_dipeouni{{/str}}</span><h2>{{featuresheading}}</h2></div></div>
+                    <div class="du-feature-grid">
+                        {{#features}}
+                        <div class="du-feature"><span class="du-feature-icon du-tone-{{n}}">{{{icon}}}</span><h3>{{title}}</h3><p>{{text}}</p></div>
+                        {{/features}}
+                    </div>
+                </div>
+            </section>
+            {{/hasfeatures}}
+
+            {{#hastestimonials}}
+            <section class="du-sec du-sec-dark">
+                <div class="du-wrap">
+                    <div class="du-section-head du-center"><div><span class="du-eyebrow du-eyebrow-light">{{#str}}eyebrowtestimonials, theme_dipeouni{{/str}}</span><h2>{{testimonialsheading}}</h2></div></div>
+                    <div class="du-quote-grid">
+                        {{#testimonials}}
+                        <figure class="du-quote">
+                            <svg class="du-quote-mark" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-1-2c1.5-.7 2-2 2-3H7zM14 7h4v4c0 3-1.5 5-4 6l-1-2c1.5-.7 2-2 2-3h-1z"/></svg>
+                            <blockquote>{{quote}}</blockquote>
+                            <figcaption><span class="du-avatar">{{initials}}</span><span><strong>{{name}}</strong><small>{{role}}</small></span></figcaption>
+                        </figure>
+                        {{/testimonials}}
+                    </div>
+                </div>
+            </section>
+            {{/hastestimonials}}
+
+            {{#haspartners}}
+            <section class="du-partners">
+                <div class="du-wrap">
+                    <p class="du-partners-title">{{#str}}partnerstitle, theme_dipeouni{{/str}}</p>
+                    <div class="du-partner-row">{{#partners}}<img src="{{url}}" alt="{{name}}" loading="lazy">{{/partners}}</div>
+                </div>
+            </section>
+            {{/haspartners}}
+
+            {{#cta}}
+            <section class="du-sec">
+                <div class="du-wrap">
+                    <div class="du-cta">
+                        <div><h2>{{heading}}</h2><p>{{text}}</p></div>
+                        <a class="btn du-btn du-btn-lg" href="{{url}}">{{button}}</a>
+                    </div>
+                </div>
+            </section>
+            {{/cta}}
+
+            <div id="page-content" class="du-wrap du-home-content d-print-block">
+                <div id="region-main-box">
+                    <div id="region-main">
+                        {{{ output.course_content_header }}}
+                        {{{ output.main_content }}}
+                        {{{ output.course_content_footer }}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{> theme_boost/footer }}
+    </div>
+    {{{ output.standard_after_main_region_html }}}
+</div>
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+{{/js}}
