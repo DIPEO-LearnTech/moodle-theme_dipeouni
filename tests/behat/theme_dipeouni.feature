@@ -20,7 +20,6 @@
 # @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
 @theme @theme_dipeouni
-@theme @theme_dipeouni
 Feature: DIPEO Modern University pages
   In order to use the theme
   As a visitor and a learner
