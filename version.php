@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_dipeouni';
-$plugin->version   = 2026120201;
-$plugin->release   = '1.0.1';
+$plugin->version   = 2026120301;
+$plugin->release   = '1.0.1 (Moodle 5.3)';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->requires  = 2024100700;
-$plugin->supported = [405, 405];
-$plugin->dependencies = ['theme_boost' => 2024100700];
+$plugin->requires  = 2026100500;
+$plugin->supported = [503, 503];
+$plugin->dependencies = ['theme_boost' => 2026100500];

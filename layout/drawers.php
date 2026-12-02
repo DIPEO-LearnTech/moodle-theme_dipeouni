@@ -69,7 +69,13 @@ if ($PAGE->has_secondary_navigation()) {
     $secondarynavigation = $moremenu->export_for_template($OUTPUT);
     $overflowdata = $PAGE->secondarynav->get_overflow_menu_data();
     if (!is_null($overflowdata)) {
-        $overflow = $overflowdata->export_for_template($OUTPUT);
+        $selectmenu = new \core\output\select_menu(
+            'tertiarynavigation',
+            $overflowdata->urls,
+            $overflowdata->selected,
+        );
+        $selectmenu->set_label($overflowdata->label, $overflowdata->labelattributes);
+        $overflow = $selectmenu->export_for_template($OUTPUT);
     }
 }
 
@@ -110,7 +116,8 @@ if ($PAGE->pagelayout === 'mydashboard' && isloggedin() && !isguestuser() && the
         'inprogress' => $inprogress,
         'continue' => $continue,
         'hascontinue' => !empty($continue),
-        'mycoursesurl' => (new moodle_url('/my/courses.php'))->out(false),
+        'mycoursesurl' => (new moodle_url(theme_dipeouni_page_enabled('/my/courses.php') ? '/my/courses.php' : '/course/index.php'))
+            ->out(false),
     ];
     $extraclasses[] = 'du-has-dashboard';
 }
@@ -179,9 +186,18 @@ if (!empty($PAGE->cm) && $PAGE->course->id != SITEID && isloggedin() && !isguest
 
 $bodyattributes = $OUTPUT->body_attributes($extraclasses);
 
+$coursefullname = ($PAGE->course?->fullname) ? format_string(
+    $PAGE->course->fullname,
+    true,
+    ['context' => context_course::instance($PAGE->course->id), 'escape' => false],
+) : '';
+$courseurl = $PAGE->course ? new \core\url('/course/view.php', ['id' => $PAGE->course->id]) : null;
+
 $templatecontext = [
     'sitename' => format_string($SITE->shortname, true, ['context' => context_course::instance(SITEID), 'escape' => false]),
     'output' => $OUTPUT,
+    'coursefullname' => $coursefullname,
+    'courseurl' => $courseurl ? $courseurl->out(false) : null,
     'sidepreblocks' => $blockshtml,
     'hasblocks' => $hasblocks,
     'bodyattributes' => $bodyattributes,

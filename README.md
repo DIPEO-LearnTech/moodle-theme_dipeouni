@@ -29,13 +29,13 @@ child of Boost, so every standard Moodle feature keeps working.
 
 ## Requirements
 
-- Moodle 4.5 LTS (2024100700 or later). For Moodle 5.3, use the `main` branch.
+- Moodle 5.3 (2026100500 or later). For Moodle 4.5 LTS, use the `MOODLE_405_STABLE` branch.
 - Theme Boost (part of Moodle core).
 
 ## Installation
 
 1. Download the ZIP and go to *Site administration > Plugins > Install plugins*, or unzip it
-   into `theme/dipeouni`.
+   into `public/theme/dipeouni` (Moodle 5.1 and later keep web files in `public/`).
 2. Complete the upgrade.
 3. Choose the theme at *Site administration > Appearance > Themes*.
 4. Configure it at *Site administration > Appearance > Themes > DIPEO Modern University*.

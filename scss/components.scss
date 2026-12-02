@@ -127,7 +127,7 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: #fff;
+    background: var(--du-card);
     border: 1px solid $du-line;
     border-radius: $du-radius + 4;
     overflow: hidden;
@@ -168,7 +168,7 @@
         padding: 4px 11px;
         border-radius: 999px;
         background: rgba(255, 255, 255, .92);
-        color: $du-ink;
+        color: #0f172a;
         font-size: .72rem;
         font-weight: 800;
         letter-spacing: .04em;
@@ -192,7 +192,7 @@
     .du-card-body {
         position: relative;
         z-index: 1;
-        background: #fff;
+        background: var(--du-card);
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -283,7 +283,7 @@
         border-radius: $du-radius;
         padding: 12px 16px;
         margin-bottom: 10px;
-        background: #fff;
+        background: var(--du-card);
     }
 }
 .categorypicker,

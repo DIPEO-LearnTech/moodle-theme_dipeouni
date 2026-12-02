@@ -140,7 +140,7 @@
     .section-item {
         border: 1px solid $du-line !important;
         border-radius: $du-radius + 4 !important;
-        background: #fff;
+        background: var(--du-card);
         box-shadow: $du-shadow-sm;
         padding: 18px 22px !important;
         transition: box-shadow .2s ease;
@@ -253,7 +253,7 @@
     padding: 12px 18px;
     border: 1px solid $du-line;
     border-radius: $du-radius;
-    background: #fff;
+    background: var(--du-card);
     box-shadow: $du-shadow-sm;
 }
 .du-strip-back {

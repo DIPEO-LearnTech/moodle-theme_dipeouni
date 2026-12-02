@@ -27,8 +27,12 @@ require_once($CFG->dirroot . '/theme/dipeouni/lib.php');
  * @package    theme_dipeouni
  * @copyright  2026 DIPEO LearnTech (Pty) Ltd
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     ::theme_dipeouni_parse_lines
  */
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_dipeouni_parse_lines')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_dipeouni_presets')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_dipeouni_get_pre_scss')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_dipeouni_course_card')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_dipeouni_page_enabled')]
 final class lib_test extends \advanced_testcase {
     /**
      * Pipe-separated lines are split into named fields, and blank lines are skipped.
@@ -43,7 +47,6 @@ final class lib_test extends \advanced_testcase {
     /**
      * Every preset has four valid hex colours.
      *
-     * @covers ::theme_dipeouni_presets
      */
     public function test_presets(): void {
         foreach (theme_dipeouni_presets() as $colours) {
@@ -57,7 +60,6 @@ final class lib_test extends \advanced_testcase {
     /**
      * The pre-SCSS uses the chosen preset and ignores invalid custom colours.
      *
-     * @covers ::theme_dipeouni_get_pre_scss
      */
     public function test_pre_scss(): void {
         $this->resetAfterTest();
@@ -73,7 +75,6 @@ final class lib_test extends \advanced_testcase {
     /**
      * Course cards report enrolment and the activity count.
      *
-     * @covers ::theme_dipeouni_course_card
      */
     public function test_course_card(): void {
         $this->resetAfterTest();
@@ -90,7 +91,6 @@ final class lib_test extends \advanced_testcase {
     /**
      * Links to pages the site has switched off are detected.
      *
-     * @covers ::theme_dipeouni_page_enabled
      */
     public function test_page_enabled(): void {
         $this->resetAfterTest();

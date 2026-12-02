@@ -49,8 +49,8 @@
             <div class="drawer-toggles d-flex">
                 <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
                     <button class="btn icon-no-margin" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-blocks"
-                        data-toggle="tooltip" data-placement="right" title="{{#str}}opendrawerblocks, core{{/str}}">
-                        <span class="sr-only">{{#str}}opendrawerblocks, core{{/str}}</span>{{#pix}}t/blocks_drawer, core{{/pix}}
+                        data-bs-toggle="tooltip" data-bs-placement="right" title="{{#str}}opendrawerblocks, core{{/str}}">
+                        <span class="visually-hidden">{{#str}}opendrawerblocks, core{{/str}}</span>{{#pix}}t/blocks_drawer, core{{/pix}}
                     </button>
                 </div>
             </div>
@@ -65,7 +65,7 @@
                         <p class="du-lead">{{text}}</p>
                         {{#search}}
                         <form class="du-search" action="{{searchurl}}" method="get" role="search">
-                            <label for="du-hero-search" class="sr-only">{{#str}}searchcourses, core{{/str}}</label>
+                            <label for="du-hero-search" class="visually-hidden">{{#str}}searchcourses, core{{/str}}</label>
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
                             <input type="text" id="du-hero-search" name="search" placeholder="{{#str}}searchplaceholder, theme_dipeouni{{/str}}">
                             <button type="submit" class="btn du-btn">{{#str}}search, core{{/str}}</button>

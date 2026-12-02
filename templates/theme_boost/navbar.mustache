@@ -17,7 +17,8 @@
 {{!
     @template theme_boost/navbar
 
-    DIPEO Modern University header.
+    DIPEO Modern University header (Moodle 5.3): brand, React primary navigation,
+    course search, colour mode switch and user menu.
 
     Example context (json):
     {
@@ -25,26 +26,26 @@
         "config": {"wwwroot": "#"}, "sitename": "Modern University"
     }
 }}
-<nav class="navbar fixed-top navbar-light bg-white navbar-expand du-navbar" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+<nav class="navbar fixed-top bg-body navbar-expand du-navbar" aria-label="{{#str}}sitemenubar, admin{{/str}}">
     <div class="container-fluid du-navbar-inner">
-        <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-primary">
+        <button class="navbar-toggler aabtn d-block d-lg-none px-1 my-1 border-0" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-primary">
             <span class="navbar-toggler-icon"></span>
-            <span class="sr-only">{{#str}}sidepanel, core{{/str}}</span>
+            <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
         </button>
         {{#output.dipeouni_brand}}
         <a href="{{homeurl}}" class="navbar-brand du-brand d-flex align-items-center m-0 me-3 p-0 aabtn">
             {{#haslogo}}<img src="{{logo}}" class="du-logo" alt="{{name}}">{{/haslogo}}
             {{^haslogo}}<span class="du-monogram" aria-hidden="true">{{initials}}</span>
-            <span class="du-brand-text d-none d-lg-flex"><span class="du-brand-name">{{name}}</span><span class="du-brand-tag">{{tagline}}</span></span>{{/haslogo}}
+            <span class="du-brand-text d-none d-xl-flex"><span class="du-brand-name">{{name}}</span><span class="du-brand-tag">{{tagline}}</span></span>{{/haslogo}}
         </a>
         {{/output.dipeouni_brand}}
         {{#primarymoremenu}}
             <div class="primary-navigation du-primary">
-                {{> core/moremenu}}
+                {{> core/primarymoremenu}}
             </div>
         {{/primarymoremenu}}
         {{# output.page_heading_menu}}
-            <ul class="navbar-nav d-none d-md-flex my-1 px-1">{{{ output.page_heading_menu }}}</ul>
+            <ul class="navbar-nav d-none d-lg-flex my-1 px-1">{{{ output.page_heading_menu }}}</ul>
         {{/output.page_heading_menu}}
         <div id="usernavigation" class="navbar-nav ms-auto h-100 du-usernav">
             <a class="du-iconbtn d-none d-md-inline-flex" href="{{config.wwwroot}}/course/search.php" title="{{#str}}searchcourses, core{{/str}}" aria-label="{{#str}}searchcourses, core{{/str}}">
@@ -52,11 +53,14 @@
             </a>
             {{# output.search_box }}{{{ output.search_box }}}{{/output.search_box}}
             {{#langmenu}}{{> theme_boost/language_menu }}{{/langmenu}}
-            {{{ output.navbar_plugin_output }}}
-            <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
-                {{#usermenu}}{{> core/user_menu }}{{/usermenu}}
-            </div>
+            {{# output.colour_mode_menu }}{{{ . }}}{{/ output.colour_mode_menu }}
             {{{ output.edit_switch }}}
+            {{# output.navbar_plugin_output }}{{{ . }}}{{/output.navbar_plugin_output}}
+            {{#usermenu}}
+                <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                    {{> core/user_menu }}
+                </div>
+            {{/usermenu}}
             {{#output.dipeouni_header_cta}}<a class="btn du-btn du-navcta d-none d-xl-inline-flex" href="{{url}}">{{label}}</a>{{/output.dipeouni_header_cta}}
         </div>
     </div>

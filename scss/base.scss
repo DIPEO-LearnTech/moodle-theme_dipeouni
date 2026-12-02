@@ -9,7 +9,7 @@ body {
     font-family: $du-font;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: #fff;
+    background: var(--du-page);
     letter-spacing: -.005em;
 }
 h1,
@@ -105,8 +105,8 @@ a:hover {
 }
 .btn-secondary,
 .btn-outline-secondary {
-    background: #f1f3f8;
-    border-color: #f1f3f8;
+    background: var(--du-soft-btn);
+    border-color: var(--du-soft-btn);
     color: $du-ink;
     &:hover {
         background: #e6e9f2;
@@ -130,7 +130,7 @@ a:hover {
 .navbar.fixed-top.du-navbar {
     height: $navbar-height;
     padding: 0;
-    background: rgba(255, 255, 255, .86) !important;
+    background: var(--du-navbar) !important;
     backdrop-filter: saturate(1.6) blur(14px);
     -webkit-backdrop-filter: saturate(1.6) blur(14px);
     border-bottom: 1px solid rgba(230, 232, 240, .9);
@@ -186,7 +186,7 @@ a:hover {
         }
         &.active {
             background: $du-ink;
-            color: #fff;
+            color: var(--du-on-ink);
         }
     }
     .moremenu .dropdownmoremenu > .dropdown-toggle {
@@ -270,7 +270,7 @@ a:hover {
     height: unquote("calc(100% - #{$navbar-height})");
 }
 .drawer {
-    background: #fbfbfe;
+    background: var(--du-drawer);
     border-color: $du-line !important;
 }
 .dropdown-menu {
@@ -368,14 +368,14 @@ a:hover {
         padding: 8px 16px;
         font-weight: 600;
         color: $du-ink;
-        background: #fff;
+        background: var(--du-card);
         &:hover {
             background: $du-primary-soft;
             color: $du-primary;
         }
         &.active {
             background: $du-ink;
-            color: #fff;
+            color: var(--du-on-ink);
             border-color: $du-ink !important;
         }
     }
@@ -508,5 +508,51 @@ table.generaltable,
     }
     .courseindex-section {
         border-radius: $border-radius;
+    }
+}
+
+// Moodle 5.3: React navigation pills (primary and secondary navigation).
+.navbar.fixed-top.du-navbar .primary-navigation {
+    .mds-nav-pill {
+        border-radius: 999px;
+        padding: 8px 14px;
+        margin: 0 2px;
+        color: $du-ink;
+        font-weight: 600;
+        background: transparent;
+        border: 0;
+        &:hover {
+            background: $du-primary-soft;
+            color: $du-primary;
+        }
+    }
+    .mds-nav-pill--selected,
+    .mds-nav-pill[aria-current="page"] {
+        background: $du-ink;
+        color: var(--du-on-ink);
+        &:hover {
+            background: $du-ink;
+            color: var(--du-on-ink);
+        }
+    }
+}
+.secondary-navigation {
+    .mds-nav-pill {
+        border: 1px solid $du-line;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 600;
+        color: $du-ink;
+        background: var(--du-card);
+        &:hover {
+            background: $du-primary-soft;
+            color: $du-primary;
+        }
+    }
+    .mds-nav-pill--selected,
+    .mds-nav-pill[aria-current="page"] {
+        background: $du-ink;
+        color: var(--du-on-ink);
+        border-color: $du-ink;
     }
 }
